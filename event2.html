@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>event in js</title>
+</head>
+
+<style>
+    .child{
+        background-color: aqua;
+        border: 2px solid black;
+        padding: 20px;
+        cursor: pointer;
+    }
+    
+    .childContainer{
+        background-color: rgb(72, 16, 93);
+        border: 2px solid black;
+        padding: 20px;
+        cursor: pointer;
+    }
+    
+    .container{
+        background-color: rgb(17, 108, 20);
+        border: 2px solid black;
+        padding: 20px;
+        cursor: pointer;
+    }
+</style>
+<body>
+    <!-- <div class="container">
+        <div class="box">hey I am a box</div>
+    </div>
+    <button id="btn">pom pom</button>
+    <script src="event2.js"></script> -->
+
+    <div class="container">
+        <div class="childContainer">
+            <div class="child">ghar ka sabse chota beta</div>
+        </div>
+    </div>
+
+    <script>
+        console.log(document.querySelector(".child").addEventListener("click", (e)=>{
+            e.stopPropagation();
+            console.log(alert("child gya"));
+        }))
+
+
+        console.log(document.querySelector(".childContainer").addEventListener("click", (e)=>{
+            e.stopPropagation();
+            console.log(alert("child container gya"));
+        }))
+
+
+        console.log(document.querySelector(".container").addEventListener("click", (e)=>{
+            e.stopPropagation();
+            console.log(alert("container gya"));
+        }))
+ 
+        function randomColor(){
+            let val1 = Math.ceil(0+ Math.random()*255);
+            let val2 = Math.ceil(0+ Math.random()*255);
+            let val3 = Math.ceil(0+ Math.random()*255);
+            return `rgb(${val1}, ${val2}, ${val3})`;
+        }
+
+        // setInterval(()=>{ 
+        //     console.log(document.querySelector(".container").style.backgroundColor = randomColor());
+        // }, 3000)
+
+        // setInterval(()=>{ 
+        //     console.log(document.querySelector(".childContainer").style.backgroundColor = randomColor());
+        // }, 2000)
+
+        // setInterval(()=>{ 
+        //     console.log(document.querySelector(".child").style.backgroundColor = randomColor());
+        // }, 1000)
+
+// settimeinterval keep going all the time but settimeout only once 
+
+        setTimeout(()=>{ 
+            console.log(document.querySelector(".container").style.backgroundColor = randomColor());
+        }, 3000)
+
+        setTimeout(()=>{ 
+            console.log(document.querySelector(".childContainer").style.backgroundColor = randomColor());
+        }, 2000)
+
+        setTimeout(()=>{ 
+            console.log(document.querySelector(".child").style.backgroundColor = randomColor());
+        }, 1000)
+
+        
+    </script>
+</body>
+</html>
